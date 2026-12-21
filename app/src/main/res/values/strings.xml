@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">枝江日程</string>
+
+    <!-- 工具栏与菜单 -->
+    <string name="prev_week">上一周</string>
+    <string name="next_week">下一周</string>
+    <string name="this_week">回到本周</string>
+
+    <!-- 成员 -->
+    <string name="member_bella">贝拉</string>
+    <string name="member_diana">嘉然</string>
+    <string name="member_eileen">乃琳</string>
+    <string name="member_fiona">心宜</string>
+    <string name="member_gladys">思诺</string>
+
+    <!-- 类型筛选 -->
+    <string name="type_all">全部</string>
+    <string name="type_show">节目</string>
+    <string name="type_daily">日常</string>
+    <string name="type_surprise">突击</string>
+    <string name="type_2d">2D</string>
+    <string name="type_collab">联动</string>
+
+    <!-- 状态 -->
+    <string name="cancelled">已取消</string>
+    <string name="retry">重试</string>
+    <string name="empty_week">本周暂无日程</string>
+    <string name="filter_empty">没有符合筛选条件的日程</string>
+    <string name="cached_suffix">缓存</string>
+    <string name="stale_banner">离线缓存 · 更新于 %1$s</string>
+    <string name="offline_only">离线缓存（更新时间未知）</string>
+    <string name="toast_open_failed">无法打开链接</string>
+
+    <!-- 详情面板 -->
+    <string name="sheet_rec_header">回放</string>
+    <string name="sheet_source">查看来源动态</string>
+    <string name="source_reservation">来源：B站动态（预约）</string>
+    <string name="source_official">来源：A-SOUL 官方</string>
+    <string name="source_zhijiang">来源：枝江日程组</string>
+    <string name="source_other">来源：%1$s</string>
+    <string name="past_section">已结束（%1$d）</string>
+    <string name="today">今天</string>
+    <string name="day_count">%1$d 场</string>
+    <string name="next_countdown">下一场 · 还有 %1$s</string>
+
+    <!-- 直播状态 -->
+    <string name="live_badge">直播中</string>
+
+    <!-- 外观 -->
+    <string name="theme_title">外观</string>
+    <string name="theme_follow_system">跟随系统</string>
+    <string name="theme_light">浅色（白底）</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_cancel">取消</string>
+</resources>

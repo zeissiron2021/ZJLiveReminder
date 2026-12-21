@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌色（取自 asoul.love 站点心宜应援色） -->
+    <color name="brand">#C93773</color>
+
+
+    <!-- 成员应援色（asoul.love 站点用色） -->
+    <color name="member_bella">#DB7D74</color>
+    <color name="member_diana">#E799B0</color>
+    <color name="member_eileen">#576690</color>
+    <color name="member_fiona">#C93773</color>
+    <color name="member_gladys">#7252C0</color>
+    <color name="member_unknown">#9E9E9E</color>
+
+    <!-- 品牌色底上的文字（白字垫 #C93773 ≈ 4.9:1，深浅两模式通用） -->
+    <color name="on_brand">#FFFFFF</color>
+    <!-- 直播中徽标底（固定红，白字 ≈ 6.5:1，不随主题变化） -->
+    <color name="live_badge">#B3261E</color>
+</resources>

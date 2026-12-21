@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「已结束（N）」折叠组头：可点击展开/收起，规格与日期表头一致 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sectionText"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:paddingStart="16dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="6dp"
+    android:textColor="?attr/colorOnSurfaceVariant"
+    android:textSize="13sp"
+    android:textStyle="bold" />

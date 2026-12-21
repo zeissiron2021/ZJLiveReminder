@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_next_week"
+        android:icon="@drawable/ic_chevron_right"
+        android:title="@string/next_week"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_this_week"
+        android:title="@string/this_week"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_theme"
+        android:title="@string/theme_title"
+        app:showAsAction="never" />
+</menu>
