@@ -1,12 +1,16 @@
 package io.github.asoulschedule
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -37,6 +41,8 @@ import io.github.asoulschedule.data.ScheduleException
 import io.github.asoulschedule.data.ScheduleRepository
 import io.github.asoulschedule.data.WeekCache
 import io.github.asoulschedule.data.Weeks
+import io.github.asoulschedule.monitor.LiveMonitor
+import io.github.asoulschedule.monitor.MonitorStore
 import io.github.asoulschedule.ui.ScheduleAdapter
 import io.github.asoulschedule.ui.memberCnNames
 import io.github.asoulschedule.ui.memberColorRes
@@ -48,8 +54,9 @@ import java.time.format.DateTimeFormatter
 import java.util.concurrent.Executors
 
 /**
- * 唯一的界面：打开即抓取当周日程（仅前台请求，无常驻后台）。
+ * 唯一的界面：打开即抓取当周日程。
  * 数据流：进程内存 → 磁盘缓存（旧数据先渲染）→ 网络（到达后替换）。
+ * 直播监控（可选后台）：用户开启后由 AlarmManager 闹钟链轮询，见 monitor 包；本界面仅负责开关与权限引导。
  */
 class MainActivity : AppCompatActivity() {
 
@@ -125,8 +132,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        // 前台可见时才轮询直播状态（无常驻后台）
+        // 前台可见时才轮询直播状态（UI 徽标用）
         mainHandler.postDelayed(liveTick, LIVE_POLL_MS)
+        // 后台监控自愈：force-stop 会清掉闹钟，重新打开应用即重排
+        LiveMonitor.rescheduleIfEnabled(this)
     }
 
     override fun onStop() {
@@ -156,6 +165,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.action_next_week -> { shiftWeek(1); true }
                 R.id.action_this_week -> { backToThisWeek(); true }
                 R.id.action_theme -> { showThemeDialog(); true }
+                R.id.action_monitor -> { toggleMonitor(); true }
                 else -> false
             }
         }
@@ -184,6 +194,80 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.theme_cancel, null)
             .show()
+    }
+
+    // ---------------------------------------------------------------- 直播监控开关
+
+    /** 菜单「直播监控」：已开启→确认关闭；未开启→权限检查→确认开启 */
+    private fun toggleMonitor() {
+        if (MonitorStore.isEnabled(this)) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.monitor_disable_title)
+                .setMessage(R.string.monitor_disable_message)
+                .setPositiveButton(R.string.monitor_disable_confirm) { _, _ ->
+                    LiveMonitor.disable(this)
+                    Toast.makeText(this, R.string.monitor_off_toast, Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton(R.string.theme_cancel, null)
+                .show()
+            return
+        }
+        // Android 13+：通知运行时权限（拒绝也可开启监控，只是通知不显示）
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_POST_NOTIFS)
+            return // 结果在 onRequestPermissionsResult 里继续开启流程
+        }
+        confirmEnableMonitor()
+    }
+
+    /** 开启前确认：Android 12+ 未授权精确闹钟时先引导（可退级非精确模式继续） */
+    private fun confirmEnableMonitor() {
+        val exactOk = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            getSystemService(android.app.AlarmManager::class.java).canScheduleExactAlarms()
+        if (!exactOk) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.monitor_exact_title)
+                .setMessage(R.string.monitor_exact_message)
+                .setPositiveButton(R.string.monitor_exact_settings) { _, _ ->
+                    runCatching {
+                        startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+                            data = Uri.parse("package:$packageName")
+                        })
+                    }
+                }
+                .setNegativeButton(R.string.monitor_exact_continue) { _, _ -> doEnableMonitor() }
+                .show()
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.monitor_enable_title)
+            .setMessage(R.string.monitor_enable_message)
+            .setPositiveButton(R.string.monitor_enable_confirm) { _, _ -> doEnableMonitor() }
+            .setNegativeButton(R.string.theme_cancel, null)
+            .show()
+    }
+
+    private fun doEnableMonitor() {
+        LiveMonitor.enable(this)
+        Toast.makeText(this, R.string.monitor_on_toast, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_POST_NOTIFS) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                Toast.makeText(this, R.string.monitor_notify_denied_toast, Toast.LENGTH_LONG).show()
+            }
+            confirmEnableMonitor()
+        }
     }
 
     private fun setupChips() {
@@ -526,5 +610,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private val STALE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("MM-dd HH:mm")
         private const val LIVE_POLL_MS = 60_000L
+        private const val REQ_POST_NOTIFS = 1001
     }
 }

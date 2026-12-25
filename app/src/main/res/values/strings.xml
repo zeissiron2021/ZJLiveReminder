@@ -47,6 +47,25 @@
     <!-- 直播状态 -->
     <string name="live_badge">直播中</string>
 
+    <!-- 直播监控 -->
+    <string name="monitor_menu">直播监控</string>
+    <string name="monitor_channel_name">直播开播提醒</string>
+    <string name="monitor_enable_title">开启直播监控</string>
+    <string name="monitor_enable_message">开启后：\n· 每日 0 点起每 10 分钟检查一次当日有日程成员的直播间\n· 日程开始前 20 分钟内自动提速到每 5 分钟\n· 直播间开播时推送通知，点击直达直播间\n\n无日程的日子不会发起任何网络请求；采用精确闹钟轮询，无常驻进程、尽量省电。监控可随时在本菜单中关闭。部分手机系统（如 MIUI/EMUI）可能需要在系统设置中允许本应用自启动，才能保证监控长期生效。</string>
+    <string name="monitor_enable_confirm">开启</string>
+    <string name="monitor_disable_title">关闭直播监控</string>
+    <string name="monitor_disable_message">关闭后将不再后台轮询直播间，也不再推送开播通知。</string>
+    <string name="monitor_disable_confirm">关闭</string>
+    <string name="monitor_on_toast">直播监控已开启</string>
+    <string name="monitor_off_toast">直播监控已关闭</string>
+    <string name="monitor_exact_title">建议授权精确闹钟</string>
+    <string name="monitor_exact_message">未授权「精确闹钟」时，监控退化为非精确模式：系统可能合并或延迟轮询（更省电，但 10/5 分钟节奏不保证）。建议前往系统设置授权后再开启。</string>
+    <string name="monitor_exact_settings">前往授权</string>
+    <string name="monitor_exact_continue">仍然开启</string>
+    <string name="monitor_notify_denied_toast">通知权限未授予：监控已开启，但开播通知不会显示</string>
+    <string name="monitor_notify_title">%1$s 开播了</string>
+    <string name="monitor_notify_body_fallback">直播间已开播，点击进入观看</string>
+
     <!-- 外观 -->
     <string name="theme_title">外观</string>
     <string name="theme_follow_system">跟随系统</string>

@@ -5,7 +5,8 @@ import com.google.android.material.color.DynamicColors
 
 /**
  * 应用入口：仅在 Android 12+ 启用 Material You 动态取色。
- * 本应用无后台组件，所有网络抓取均由 Activity 前台触发。
+ * 常规抓取均由 Activity 前台触发；唯一的后台组件是用户主动开启的直播监控
+ * （AlarmManager 闹钟链，无常驻进程），见 monitor 包。
  */
 class ScheduleApp : Application() {
     override fun onCreate() {
