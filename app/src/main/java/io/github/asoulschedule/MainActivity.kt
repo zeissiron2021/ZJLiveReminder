@@ -585,18 +585,7 @@ class MainActivity : AppCompatActivity() {
 
     /** 唤起 bilibili 客户端直达直播间；未安装或 scheme 不可用时逐级回退网页版 */
     private fun openLiveRoom(roomId: Long) {
-        val scheme = Uri.parse("bilibili://live/$roomId")
-        for (pkg in listOf("tv.danmaku.bili", null)) {
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, scheme).apply {
-                    if (pkg != null) setPackage(pkg)
-                })
-                return
-            } catch (e: Exception) {
-                // 客户端未安装或 scheme 未注册，继续回退
-            }
-        }
-        openUrl("https://live.bilibili.com/$roomId")
+        openLiveRoomFallback(this, roomId)
     }
 
     private fun openUrl(url: String) {

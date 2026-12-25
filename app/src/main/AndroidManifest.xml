@@ -27,6 +27,14 @@
             </intent-filter>
         </activity>
 
+        <!-- 直播间跳转中转页：通知点击 → 优先唤起 B 站客户端，未装回退网页。透明无界面、不入任务栈 -->
+        <activity
+            android:name=".LiveRoomRedirectActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.TransparentRedirect" />
+
         <!-- 直播监控闹钟/开机/更新触发器：闹钟用显式 Intent，无需 intent-filter -->
         <receiver
             android:name=".monitor.MonitorReceiver"

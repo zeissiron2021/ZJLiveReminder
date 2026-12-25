@@ -6,10 +6,10 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import io.github.asoulschedule.LiveRoomRedirectActivity
 import io.github.asoulschedule.R
 import io.github.asoulschedule.data.CalendarEvent
 import io.github.asoulschedule.data.EventParser
@@ -189,9 +189,11 @@ object LiveMonitor {
         val title = ctx.getString(R.string.monitor_notify_title, member.cn)
         val body = event?.title?.takeIf { it.isNotBlank() }
             ?: ctx.getString(R.string.monitor_notify_body_fallback)
+        // 指向中转页而非网页链接：由中转页优先唤起 B 站客户端直播间，未装客户端再回退网页
         val contentIntent = PendingIntent.getActivity(
             ctx, member.roomId.toInt(),
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://live.bilibili.com/${member.roomId}")),
+            Intent(ctx, LiveRoomRedirectActivity::class.java)
+                .putExtra(LiveRoomRedirectActivity.EXTRA_ROOM_ID, member.roomId),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(ctx, CHANNEL_ID)

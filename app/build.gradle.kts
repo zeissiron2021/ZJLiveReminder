@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.asoulschedule"
         minSdk = 26 // Android 8.0：原生 java.time，免 desugar 依赖
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.10"
+        versionCode = 15
+        versionName = "1.11"
     }
 
     signingConfigs {
